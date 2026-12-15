@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kanae
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kanaefiscalflow.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kanae")
+  (:iri-base "https://itonami.cloud/ns/kanae-fiscal-flow#")
+
+  (class :kanae-fiscal-flow/FundFlowEdge
+    (:extends [:kotoba/Resource])
+    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
+    (:primary-key :kanae-fiscal-flow/edgeId)
+    (:required [:kanae-fiscal-flow/edgeId :kanae-fiscal-flow/sourceNodeId :kanae-fiscal-flow/targetNodeId :kanae-fiscal-flow/amountYen :kanae-fiscal-flow/fiscalPeriod :kanae-fiscal-flow/disclosedAt :kanae-fiscal-flow/isVerified :kanae-fiscal-flow/nodeId :kanae-fiscal-flow/manifestId])
+    (:invariant "Every FundFlowEdge must have exactly one sourceNode and one targetNode, and amountYen must be non-negative.")
+    (:meaning "invariant"))
+
+  (class :kanae-fiscal-flow/FiscalNode
+    (:extends [:kotoba/Resource])
+    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
+    (:primary-key :kanae-fiscal-flow/nodeId)
+    (:required [:kanae-fiscal-flow/nodeId :kanae-fiscal-flow/nodeName :kanae-fiscal-flow/nodeType :kanae-fiscal-flow/jurisdictionCode :kanae-fiscal-flow/isActive])
+    (:invariant "A CharterGate can only be evaluated when at least one FundFlowEdge exists in the current assembly batch.")
+    (:meaning "precondition"))
+
+  (class :kanae-fiscal-flow/MethodNote
+    (:extends [:kotoba/Resource])
+    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
+    (:primary-key :kanae-fiscal-flow/noteId)
+    (:required [:kanae-fiscal-flow/noteId :kanae-fiscal-flow/methodName :kanae-fiscal-flow/appliedAt :kanae-fiscal-flow/edgeCount :kanae-fiscal-flow/isReproducible :kanae-fiscal-flow/edgeId])
+    (:invariant "A FlowNarrative cannot be marked isPublished=true unless all associated CharterGates have passed=true.")
+    (:meaning "invariant"))
+
+  (class :kanae-fiscal-flow/CharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
+    (:primary-key :kanae-fiscal-flow/gateId)
+    (:required [:kanae-fiscal-flow/gateId :kanae-fiscal-flow/gateName :kanae-fiscal-flow/ruleExpression :kanae-fiscal-flow/lastEvaluatedAt :kanae-fiscal-flow/passed :kanae-fiscal-flow/edgeId])
+    (:invariant "Every FundFlowEdge must be linked to at least one MethodNote that records the assembly method applied.")
+    (:meaning "invariant"))
+
+  (class :kanae-fiscal-flow/VisualizationManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
+    (:primary-key :kanae-fiscal-flow/manifestId)
+    (:required [:kanae-fiscal-flow/manifestId :kanae-fiscal-flow/title :kanae-fiscal-flow/renderMode :kanae-fiscal-flow/edgeFilter])
+    (:invariant "A VisualizationManifest may only reference FundFlowEdges that have passed all associated CharterGates.")
+    (:meaning "invariant"))
+
+  (class :kanae-fiscal-flow/FlowNarrative
+    (:extends [:kotoba/Resource])
+    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
+    (:primary-key :kanae-fiscal-flow/narrativeId)
+    (:required [:kanae-fiscal-flow/narrativeId :kanae-fiscal-flow/summaryText :kanae-fiscal-flow/periodLabel :kanae-fiscal-flow/publishedAt :kanae-fiscal-flow/isPublished])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A narrative summary of a set of fund flows, assembled from method notes and charter gate results for public disclosure."))
+
+  (relation :kanae-fiscal-flow/sourceOfFlow
+    (:from :kanae-fiscal-flow/FiscalNode)
+    (:to :kanae-fiscal-flow/FundFlowEdge)
+    (:foreign-key :kanae-fiscal-flow/nodeId))
+
+  (relation :kanae-fiscal-flow/targetOfFlow
+    (:from :kanae-fiscal-flow/FiscalNode)
+    (:to :kanae-fiscal-flow/FundFlowEdge)
+    (:foreign-key :kanae-fiscal-flow/nodeId))
+
+  (relation :kanae-fiscal-flow/producedByMethod
+    (:from :kanae-fiscal-flow/FundFlowEdge)
+    (:to :kanae-fiscal-flow/MethodNote)
+    (:foreign-key :kanae-fiscal-flow/edgeId))
+
+  (relation :kanae-fiscal-flow/gatedByCharter
+    (:from :kanae-fiscal-flow/FundFlowEdge)
+    (:to :kanae-fiscal-flow/CharterGate)
+    (:foreign-key :kanae-fiscal-flow/edgeId))
+
+  (relation :kanae-fiscal-flow/renderedByManifest
+    (:from :kanae-fiscal-flow/VisualizationManifest)
+    (:to :kanae-fiscal-flow/FundFlowEdge)
+    (:foreign-key :kanae-fiscal-flow/manifestId))
+
+  (action :kanae-fiscal-flow/assemble-fund-flows
+    (:target :kanae-fiscal-flow/FundFlowEdge)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger the assemble_flows method to produce new fund flow edges from source fiscal data."))
+
+  (action :kanae-fiscal-flow/evaluate-charter-gate
+    (:target :kanae-fiscal-flow/CharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the charter gate rule expression against current fund flow edges and update pass/fail status."))
+
+  (action :kanae-fiscal-flow/publish-flow-narrative
+    (:target :kanae-fiscal-flow/FlowNarrative)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a flow narrative as published for public disclosure after all charter gates have passed."))
+
+  (action :kanae-fiscal-flow/generate-visualization
+    (:target :kanae-fiscal-flow/VisualizationManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new visualization manifest from a set of verified fund flow edges."))
+
+  (action :kanae-fiscal-flow/project-yoro
+    (:target :kanae-fiscal-flow/FundFlowEdge)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the project_yoro method to produce projected fiscal flow edges for the next fiscal period."))
+
+)
