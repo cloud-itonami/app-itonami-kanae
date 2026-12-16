@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kanae")
   (:iri-base "https://itonami.cloud/ns/kanae-fiscal-flow#")
-
-  (class :kanae-fiscal-flow/FundFlowEdge
-    (:extends [:kotoba/Resource])
-    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
-    (:primary-key :kanae-fiscal-flow/edgeId)
-    (:required [:kanae-fiscal-flow/edgeId :kanae-fiscal-flow/sourceNodeId :kanae-fiscal-flow/targetNodeId :kanae-fiscal-flow/amountYen :kanae-fiscal-flow/fiscalPeriod :kanae-fiscal-flow/disclosedAt :kanae-fiscal-flow/isVerified :kanae-fiscal-flow/nodeId :kanae-fiscal-flow/manifestId])
-    (:invariant "Every FundFlowEdge must have exactly one sourceNode and one targetNode, and amountYen must be non-negative.")
-    (:meaning "invariant"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kanae-fiscal-flow/FiscalNode
     (:extends [:kotoba/Resource])
-    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
-    (:primary-key :kanae-fiscal-flow/nodeId)
-    (:required [:kanae-fiscal-flow/nodeId :kanae-fiscal-flow/nodeName :kanae-fiscal-flow/nodeType :kanae-fiscal-flow/jurisdictionCode :kanae-fiscal-flow/isActive])
-    (:invariant "A CharterGate can only be evaluated when at least one FundFlowEdge exists in the current assembly batch.")
-    (:meaning "precondition"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kanae-fiscal-flow/entityId)
+    (:required [:kanae-fiscal-flow/entityId :kanae-fiscal-flow/nodeName :kanae-fiscal-flow/jurisdictionCode :kanae-fiscal-flow/disclosureLevel :kanae-fiscal-flow/activeFlag :kanae-fiscal-flow/lastUpdated :kanae-fiscal-flow/edgeId])
+    (:invariant "sourceNodeId and targetNodeId must resolve to existing FiscalNode instances; currencyCode must match on both endpoints.")
+    (:meaning "Invariant enforcer ensuring every FundFlowEdge references valid source and target FiscalNodes with matching currency codes."))
 
-  (class :kanae-fiscal-flow/MethodNote
+  (class :kanae-fiscal-flow/FundFlowEdge
     (:extends [:kotoba/Resource])
-    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
-    (:primary-key :kanae-fiscal-flow/noteId)
-    (:required [:kanae-fiscal-flow/noteId :kanae-fiscal-flow/methodName :kanae-fiscal-flow/appliedAt :kanae-fiscal-flow/edgeCount :kanae-fiscal-flow/isReproducible :kanae-fiscal-flow/edgeId])
-    (:invariant "A FlowNarrative cannot be marked isPublished=true unless all associated CharterGates have passed=true.")
-    (:meaning "invariant"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kanae-fiscal-flow/edgeId)
+    (:required [:kanae-fiscal-flow/edgeId :kanae-fiscal-flow/sourceNodeId :kanae-fiscal-flow/targetNodeId :kanae-fiscal-flow/flowAmount :kanae-fiscal-flow/currencyCode :kanae-fiscal-flow/flowTimestamp :kanae-fiscal-flow/validatedFlag :kanae-fiscal-flow/gateId :kanae-fiscal-flow/narrativeId])
+    (:invariant "executionMode must be VALIDATE_AND_EXECUTE only when egressPermitted is true and validationDigest is non-empty.")
+    (:meaning "Governance gatekeeper controlling whether fund flows may proceed from VALIDATE_ONLY to VALIDATE_AND_EXECUTE based on egress posture."))
 
   (class :kanae-fiscal-flow/CharterGate
     (:extends [:kotoba/Resource])
-    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kanae-fiscal-flow/gateId)
-    (:required [:kanae-fiscal-flow/gateId :kanae-fiscal-flow/gateName :kanae-fiscal-flow/ruleExpression :kanae-fiscal-flow/lastEvaluatedAt :kanae-fiscal-flow/passed :kanae-fiscal-flow/edgeId])
-    (:invariant "Every FundFlowEdge must be linked to at least one MethodNote that records the assembly method applied.")
-    (:meaning "invariant"))
-
-  (class :kanae-fiscal-flow/VisualizationManifest
-    (:extends [:kotoba/Resource])
-    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
-    (:primary-key :kanae-fiscal-flow/manifestId)
-    (:required [:kanae-fiscal-flow/manifestId :kanae-fiscal-flow/title :kanae-fiscal-flow/renderMode :kanae-fiscal-flow/edgeFilter])
-    (:invariant "A VisualizationManifest may only reference FundFlowEdges that have passed all associated CharterGates.")
-    (:meaning "invariant"))
+    (:required [:kanae-fiscal-flow/gateId :kanae-fiscal-flow/gateName :kanae-fiscal-flow/gateTimestamp :kanae-fiscal-flow/statusLabel])
+    (:invariant "publishedFlag must remain true once set; publishedAt must not be null when publishedFlag is true.")
+    (:meaning "Prevents modification of a FlowNarrative once it has been published, ensuring transparency and immutability of disclosed records."))
 
   (class :kanae-fiscal-flow/FlowNarrative
     (:extends [:kotoba/Resource])
-    (:implements [:kanae-fiscal-flow/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kanae-fiscal-flow/narrativeId)
-    (:required [:kanae-fiscal-flow/narrativeId :kanae-fiscal-flow/summaryText :kanae-fiscal-flow/periodLabel :kanae-fiscal-flow/publishedAt :kanae-fiscal-flow/isPublished])
+    (:required [:kanae-fiscal-flow/narrativeId :kanae-fiscal-flow/title :kanae-fiscal-flow/bodyText :kanae-fiscal-flow/publishedFlag :kanae-fiscal-flow/publishedAt :kanae-fiscal-flow/revisionCount :kanae-fiscal-flow/manifestId])
+    (:invariant "renderReadyFlag must be false unless every referencedNarrative has publishedFlag equal to true.")
+    (:meaning "Ensures a VisualizationManifest can only be marked renderReady when all referenced FlowNarratives are published."))
+
+  (class :kanae-fiscal-flow/VisualizationManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kanae-fiscal-flow/manifestId)
+    (:required [:kanae-fiscal-flow/manifestId :kanae-fiscal-flow/projectionType :kanae-fiscal-flow/layoutConfig :kanae-fiscal-flow/renderReadyFlag :kanae-fiscal-flow/generatedAt])
+    (:invariant "authorActorId must be a valid DID-formatted string; createdAt must precede any downstream artifact timestamps.")
+    (:meaning "Tracks authorship and methodology provenance for audit trail purposes across all assembly and projection operations."))
+
+  (class :kanae-fiscal-flow/MethodNote
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kanae-fiscal-flow/noteId)
+    (:required [:kanae-fiscal-flow/noteId :kanae-fiscal-flow/methodName :kanae-fiscal-flow/noteBody :kanae-fiscal-flow/authorActorId])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A narrative summary of a set of fund flows, assembled from method notes and charter gate results for public disclosure."))
+    (:meaning "An annotation record documenting the methodology or assumptions behind a specific flow assembly or projection step."))
 
-  (relation :kanae-fiscal-flow/sourceOfFlow
-    (:from :kanae-fiscal-flow/FiscalNode)
-    (:to :kanae-fiscal-flow/FundFlowEdge)
-    (:foreign-key :kanae-fiscal-flow/nodeId))
-
-  (relation :kanae-fiscal-flow/targetOfFlow
-    (:from :kanae-fiscal-flow/FiscalNode)
-    (:to :kanae-fiscal-flow/FundFlowEdge)
-    (:foreign-key :kanae-fiscal-flow/nodeId))
-
-  (relation :kanae-fiscal-flow/producedByMethod
+  (relation :kanae-fiscal-flow/sourceFiscalNode
     (:from :kanae-fiscal-flow/FundFlowEdge)
-    (:to :kanae-fiscal-flow/MethodNote)
+    (:to :kanae-fiscal-flow/FiscalNode)
     (:foreign-key :kanae-fiscal-flow/edgeId))
 
-  (relation :kanae-fiscal-flow/gatedByCharter
+  (relation :kanae-fiscal-flow/targetFiscalNode
     (:from :kanae-fiscal-flow/FundFlowEdge)
-    (:to :kanae-fiscal-flow/CharterGate)
+    (:to :kanae-fiscal-flow/FiscalNode)
     (:foreign-key :kanae-fiscal-flow/edgeId))
 
-  (relation :kanae-fiscal-flow/renderedByManifest
+  (relation :kanae-fiscal-flow/governedFlowEdge
+    (:from :kanae-fiscal-flow/CharterGate)
+    (:to :kanae-fiscal-flow/FundFlowEdge)
+    (:foreign-key :kanae-fiscal-flow/gateId))
+
+  (relation :kanae-fiscal-flow/narrativeFlowEdge
+    (:from :kanae-fiscal-flow/FlowNarrative)
+    (:to :kanae-fiscal-flow/FundFlowEdge)
+    (:foreign-key :kanae-fiscal-flow/narrativeId))
+
+  (relation :kanae-fiscal-flow/manifestVisualization
     (:from :kanae-fiscal-flow/VisualizationManifest)
-    (:to :kanae-fiscal-flow/FundFlowEdge)
+    (:to :kanae-fiscal-flow/FlowNarrative)
     (:foreign-key :kanae-fiscal-flow/manifestId))
+
+  (cross-relation :kanae-fiscal-flow/kanaeFiscalFlowToRepositoryAnchor
+    (:from :kanae-fiscal-flow/FiscalNode)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kanae-fiscal-flow/repositoryAnchorId))
+
+  (cross-relation :kanae-fiscal-flow/kanaeFiscalFlowToCanonicalParent
+    (:from :kanae-fiscal-flow/FiscalNode)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kanae-fiscal-flow/canonicalTargetId))
 
   (action :kanae-fiscal-flow/assemble-fund-flows
     (:target :kanae-fiscal-flow/FundFlowEdge)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger the assemble_flows method to produce new fund flow edges from source fiscal data."))
+    (:meaning "Aggregates and assembles disclosed fund flow edges from source fiscal nodes into validated flow records."))
 
   (action :kanae-fiscal-flow/evaluate-charter-gate
     (:target :kanae-fiscal-flow/CharterGate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run the charter gate rule expression against current fund flow edges and update pass/fail status."))
-
-  (action :kanae-fiscal-flow/publish-flow-narrative
-    (:target :kanae-fiscal-flow/FlowNarrative)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Mark a flow narrative as published for public disclosure after all charter gates have passed."))
+    (:meaning "Runs charter gate validation against a set of fund flow edges and records the validation digest and execution mode."))
 
   (action :kanae-fiscal-flow/generate-visualization
     (:target :kanae-fiscal-flow/VisualizationManifest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new visualization manifest from a set of verified fund flow edges."))
+    (:meaning "Produces a visualization manifest from validated flow edges and narrative data using the specified projection type."))
 
   (action :kanae-fiscal-flow/project-yoro
-    (:target :kanae-fiscal-flow/FundFlowEdge)
+    (:target :kanae-fiscal-flow/FiscalNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run the project_yoro method to produce projected fiscal flow edges for the next fiscal period."))
+    (:meaning "Applies the yoro projection method to fiscal nodes to compute aggregate flow positions for visualization."))
+
+  (action :kanae-fiscal-flow/publish-flow-narrative
+    (:target :kanae-fiscal-flow/FlowNarrative)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a flow narrative as published, setting the published flag and recording the publication timestamp."))
 
 )

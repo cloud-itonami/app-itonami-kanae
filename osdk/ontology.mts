@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,129 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kanae under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objFiscalNode = defineObject({
+  apiName: "FiscalNode",
+  displayName: "Fiscal Node",
+  pluralDisplayName: "Fiscal Nodes",
+  description: "A disclosed government fiscal entity or sub-entity within the global flow graph, serving as a source or sink for fund movements.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    nodeName: str(),
+    jurisdictionCode: str(),
+    disclosureLevel: str(),
+    activeFlag: bool(),
+    lastUpdated: ts(),
+    edgeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objFundFlowEdge = defineObject({
   apiName: "FundFlowEdge",
   displayName: "Fund Flow Edge",
   pluralDisplayName: "Fund Flow Edges",
-  description: "A disclosed directional edge representing a single fiscal transfer between two fiscal nodes, assembled from source data and never adjudicated.",
+  description: "A directed edge representing a disclosed monetary transfer between two fiscal nodes, carrying amount and provenance metadata.",
   primaryKeyPropertyApiName: "edgeId",
   titlePropertyApiName: "edgeId",
   implementsInterfaces: interfaceMapping,
@@ -92,63 +164,19 @@ export const objFundFlowEdge = defineObject({
     edgeId: str(),
     sourceNodeId: str(),
     targetNodeId: str(),
-    amountYen: dbl(),
-    fiscalPeriod: str(),
-    disclosedAt: ts(),
-    isVerified: bool(),
-    nodeId: str(),
-    manifestId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objFiscalNode = defineObject({
-  apiName: "FiscalNode",
-  displayName: "Fiscal Node",
-  pluralDisplayName: "Fiscal Nodes",
-  description: "A government or quasi-government fiscal entity that participates in fund flows as a source or target.",
-  primaryKeyPropertyApiName: "nodeId",
-  titlePropertyApiName: "nodeId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    nodeId: str(),
-    nodeName: str(),
-    nodeType: str(),
-    jurisdictionCode: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMethodNote = defineObject({
-  apiName: "MethodNote",
-  displayName: "Method Note",
-  pluralDisplayName: "Method Notes",
-  description: "A provenance note documenting the assembly method applied to produce a set of fund flow edges.",
-  primaryKeyPropertyApiName: "noteId",
-  titlePropertyApiName: "noteId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    noteId: str(),
-    methodName: str(),
-    appliedAt: ts(),
-    edgeCount: int(),
-    isReproducible: bool(),
-    edgeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    flowAmount: dbl(),
+    currencyCode: str(),
+    flowTimestamp: ts(),
+    validatedFlag: bool(),
+    gateId: str(),
+    narrativeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,43 +186,22 @@ export const objCharterGate = defineObject({
   apiName: "CharterGate",
   displayName: "Charter Gate",
   pluralDisplayName: "Charter Gates",
-  description: "A governance checkpoint that validates whether a set of fund flows conforms to disclosure charter rules before publication.",
+  description: "A governance checkpoint that validates whether a set of fund flows conforms to disclosure charter rules before assembly.",
   primaryKeyPropertyApiName: "gateId",
   titlePropertyApiName: "gateId",
   implementsInterfaces: interfaceMapping,
   properties: {
     gateId: str(),
     gateName: str(),
-    ruleExpression: str(),
-    lastEvaluatedAt: ts(),
-    passed: bool(),
-    edgeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objVisualizationManifest = defineObject({
-  apiName: "VisualizationManifest",
-  displayName: "Visualization Manifest",
-  pluralDisplayName: "Visualization Manifests",
-  description: "A declarative manifest describing how a set of fund flow edges should be rendered for public visualization.",
-  primaryKeyPropertyApiName: "manifestId",
-  titlePropertyApiName: "manifestId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    manifestId: str(),
-    title: str(),
-    renderMode: str(),
-    edgeFilter: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    gateTimestamp: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,29 +211,85 @@ export const objFlowNarrative = defineObject({
   apiName: "FlowNarrative",
   displayName: "Flow Narrative",
   pluralDisplayName: "Flow Narratives",
-  description: "A narrative summary of a set of fund flows, assembled from method notes and charter gate results for public disclosure.",
+  description: "A rendered narrative document describing assembled fiscal flows in human-readable form, published for transparency.",
   primaryKeyPropertyApiName: "narrativeId",
   titlePropertyApiName: "narrativeId",
   implementsInterfaces: interfaceMapping,
   properties: {
     narrativeId: str(),
-    summaryText: str(),
-    periodLabel: str(),
+    title: str(),
+    bodyText: str(),
+    publishedFlag: bool(),
     publishedAt: ts(),
-    isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    revisionCount: int(),
+    manifestId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSourceOfFlow = defineLink({
-  apiName: "sourceOfFlow",
+export const objVisualizationManifest = defineObject({
+  apiName: "VisualizationManifest",
+  displayName: "Visualization Manifest",
+  pluralDisplayName: "Visualization Manifests",
+  description: "A declarative manifest specifying how fiscal flow data should be rendered visually, including layout and projection parameters.",
+  primaryKeyPropertyApiName: "manifestId",
+  titlePropertyApiName: "manifestId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    manifestId: str(),
+    projectionType: str(),
+    layoutConfig: str(),
+    renderReadyFlag: bool(),
+    generatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMethodNote = defineObject({
+  apiName: "MethodNote",
+  displayName: "Method Note",
+  pluralDisplayName: "Method Notes",
+  description: "An annotation record documenting the methodology or assumptions behind a specific flow assembly or projection step.",
+  primaryKeyPropertyApiName: "noteId",
+  titlePropertyApiName: "noteId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    noteId: str(),
+    methodName: str(),
+    noteBody: str(),
+    authorActorId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkSourceFiscalNode = defineLink({
+  apiName: "sourceFiscalNode",
   one: {
-    object: objFiscalNode,
+    object: objFundFlowEdge,
     metadata: {
       apiName: "outgoingEdges",
       displayName: "outgoingEdges",
@@ -235,21 +298,21 @@ export const linkSourceOfFlow = defineLink({
     },
   },
   toMany: {
-    object: objFundFlowEdge,
+    object: objFiscalNode,
     metadata: {
-      apiName: "sourceNode",
-      displayName: "sourceNode",
-      pluralDisplayName: "sourceNode",
+      apiName: "sourceNodes",
+      displayName: "sourceNodes",
+      pluralDisplayName: "sourceNodes",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "nodeId",
+  manyForeignKeyProperty: "edgeId",
 });
 
-export const linkTargetOfFlow = defineLink({
-  apiName: "targetOfFlow",
+export const linkTargetFiscalNode = defineLink({
+  apiName: "targetFiscalNode",
   one: {
-    object: objFiscalNode,
+    object: objFundFlowEdge,
     metadata: {
       apiName: "incomingEdges",
       displayName: "incomingEdges",
@@ -258,97 +321,143 @@ export const linkTargetOfFlow = defineLink({
     },
   },
   toMany: {
-    object: objFundFlowEdge,
+    object: objFiscalNode,
     metadata: {
-      apiName: "targetNode",
-      displayName: "targetNode",
-      pluralDisplayName: "targetNode",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "nodeId",
-});
-
-export const linkProducedByMethod = defineLink({
-  apiName: "producedByMethod",
-  one: {
-    object: objFundFlowEdge,
-    metadata: {
-      apiName: "methodNotes",
-      displayName: "methodNotes",
-      pluralDisplayName: "methodNotes",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMethodNote,
-    metadata: {
-      apiName: "edge",
-      displayName: "edge",
-      pluralDisplayName: "edge",
+      apiName: "targetNodes",
+      displayName: "targetNodes",
+      pluralDisplayName: "targetNodes",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "edgeId",
 });
 
-export const linkGatedByCharter = defineLink({
-  apiName: "gatedByCharter",
+export const linkGovernedFlowEdge = defineLink({
+  apiName: "governedFlowEdge",
   one: {
-    object: objFundFlowEdge,
-    metadata: {
-      apiName: "charterGates",
-      displayName: "charterGates",
-      pluralDisplayName: "charterGates",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objCharterGate,
     metadata: {
-      apiName: "edge",
-      displayName: "edge",
-      pluralDisplayName: "edge",
+      apiName: "validatedEdges",
+      displayName: "validatedEdges",
+      pluralDisplayName: "validatedEdges",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "edgeId",
+  toMany: {
+    object: objFundFlowEdge,
+    metadata: {
+      apiName: "governingGate",
+      displayName: "governingGate",
+      pluralDisplayName: "governingGate",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "gateId",
 });
 
-export const linkRenderedByManifest = defineLink({
-  apiName: "renderedByManifest",
+export const linkNarrativeFlowEdge = defineLink({
+  apiName: "narrativeFlowEdge",
+  one: {
+    object: objFlowNarrative,
+    metadata: {
+      apiName: "referencedEdges",
+      displayName: "referencedEdges",
+      pluralDisplayName: "referencedEdges",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFundFlowEdge,
+    metadata: {
+      apiName: "narrativeSource",
+      displayName: "narrativeSource",
+      pluralDisplayName: "narrativeSource",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "narrativeId",
+});
+
+export const linkManifestVisualization = defineLink({
+  apiName: "manifestVisualization",
   one: {
     object: objVisualizationManifest,
     metadata: {
-      apiName: "renderedEdges",
-      displayName: "renderedEdges",
-      pluralDisplayName: "renderedEdges",
+      apiName: "renderedNarratives",
+      displayName: "renderedNarratives",
+      pluralDisplayName: "renderedNarratives",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFundFlowEdge,
+    object: objFlowNarrative,
     metadata: {
-      apiName: "manifest",
-      displayName: "manifest",
-      pluralDisplayName: "manifest",
+      apiName: "sourceManifest",
+      displayName: "sourceManifest",
+      pluralDisplayName: "sourceManifest",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "manifestId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kanaeFiscalFlowToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kanaeFiscalFlowGovernedRecords",
+      displayName: "kanaeFiscalFlowGovernedRecords",
+      pluralDisplayName: "kanaeFiscalFlowGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFiscalNode,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kanaeFiscalFlowToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kanaeFiscalFlowDomainItems",
+      displayName: "kanaeFiscalFlowDomainItems",
+      pluralDisplayName: "kanaeFiscalFlowDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFiscalNode,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionAssembleFundFlows = defineCreateObjectAction({
   objectType: objFundFlowEdge,
   apiName: "assemble-fund-flows",
   displayName: "Assemble Fund Flows",
-  description: "Trigger the assemble_flows method to produce new fund flow edges from source fiscal data.",
+  description: "Aggregates and assembles disclosed fund flow edges from source fiscal nodes into validated flow records.",
   status: "active",
   parameterConfiguration: {
     edgeId: reqStr(),
     sourceNodeId: reqStr(),
     targetNodeId: reqStr(),
-    amountYen: reqDbl(),
+    flowAmount: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,32 +470,13 @@ export const actionEvaluateCharterGate = defineCreateObjectAction({
   objectType: objCharterGate,
   apiName: "evaluate-charter-gate",
   displayName: "Evaluate Charter Gate",
-  description: "Run the charter gate rule expression against current fund flow edges and update pass/fail status.",
+  description: "Runs charter gate validation against a set of fund flow edges and records the validation digest and execution mode.",
   status: "active",
   parameterConfiguration: {
     gateId: reqStr(),
     gateName: reqStr(),
-    ruleExpression: reqStr(),
-    lastEvaluatedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishFlowNarrative = defineCreateObjectAction({
-  objectType: objFlowNarrative,
-  apiName: "publish-flow-narrative",
-  displayName: "Publish Flow Narrative",
-  description: "Mark a flow narrative as published for public disclosure after all charter gates have passed.",
-  status: "active",
-  parameterConfiguration: {
-    narrativeId: reqStr(),
-    summaryText: reqStr(),
-    periodLabel: reqStr(),
-    publishedAt: reqTs(),
+    gateTimestamp: reqTs(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,13 +489,13 @@ export const actionGenerateVisualization = defineCreateObjectAction({
   objectType: objVisualizationManifest,
   apiName: "generate-visualization",
   displayName: "Generate Visualization",
-  description: "Create a new visualization manifest from a set of verified fund flow edges.",
+  description: "Produces a visualization manifest from validated flow edges and narrative data using the specified projection type.",
   status: "active",
   parameterConfiguration: {
     manifestId: reqStr(),
-    title: reqStr(),
-    renderMode: reqStr(),
-    edgeFilter: reqStr(),
+    projectionType: reqStr(),
+    layoutConfig: reqStr(),
+    renderReadyFlag: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -415,16 +505,35 @@ export const actionGenerateVisualization = defineCreateObjectAction({
 });
 
 export const actionProjectYoro = defineCreateObjectAction({
-  objectType: objFundFlowEdge,
+  objectType: objFiscalNode,
   apiName: "project-yoro",
   displayName: "Project Yoro",
-  description: "Run the project_yoro method to produce projected fiscal flow edges for the next fiscal period.",
+  description: "Applies the yoro projection method to fiscal nodes to compute aggregate flow positions for visualization.",
   status: "active",
   parameterConfiguration: {
-    edgeId: reqStr(),
-    sourceNodeId: reqStr(),
-    targetNodeId: reqStr(),
-    amountYen: reqDbl(),
+    entityId: reqStr(),
+    nodeName: reqStr(),
+    jurisdictionCode: reqStr(),
+    disclosureLevel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishFlowNarrative = defineCreateObjectAction({
+  objectType: objFlowNarrative,
+  apiName: "publish-flow-narrative",
+  displayName: "Publish Flow Narrative",
+  description: "Marks a flow narrative as published, setting the published flag and recording the publication timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    narrativeId: reqStr(),
+    title: reqStr(),
+    bodyText: reqStr(),
+    publishedFlag: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

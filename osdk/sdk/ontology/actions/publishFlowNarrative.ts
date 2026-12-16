@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishFlowNarrative {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    bodyText: {
+      displayName: 'BodyText';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,11 +47,11 @@ export namespace publishFlowNarrative {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    manifestId: {
+      displayName: 'ManifestId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     narrativeId: {
       displayName: 'NarrativeId';
@@ -47,20 +59,38 @@ export namespace publishFlowNarrative {
       nullable: false;
       type: 'string';
     };
-    periodLabel: {
-      displayName: 'PeriodLabel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    summaryText: {
-      displayName: 'SummaryText';
+    publishedFlag: {
+      displayName: 'PublishedFlag';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionCount: {
+      displayName: 'RevisionCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    title: {
+      displayName: 'Title';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +110,13 @@ export namespace publishFlowNarrative {
   };
 
   /**
-   * Mark a flow narrative as published for public disclosure after all charter gates have passed.
+   * Marks a flow narrative as published, setting the published flag and recording the publication timestamp.
    */
   export interface Params {
+    readonly bodyText: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,15 +125,21 @@ export namespace publishFlowNarrative {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly manifestId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly narrativeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly periodLabel: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly summaryText: ActionParam.PrimitiveType<'string'>;
+    readonly publishedFlag: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revisionCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace publishFlowNarrative {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a flow narrative as published for public disclosure after all charter gates have passed.
+     * Marks a flow narrative as published, setting the published flag and recording the publication timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishFlowNarrative.Params,
@@ -124,28 +164,33 @@ export namespace publishFlowNarrative {
 }
 
 /**
- * Mark a flow narrative as published for public disclosure after all charter gates have passed.
+ * Marks a flow narrative as published, setting the published flag and recording the publication timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} bodyText
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [manifestId]
  * @param {ActionParam.PrimitiveType<"string">} narrativeId
- * @param {ActionParam.PrimitiveType<"string">} periodLabel
- * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
- * @param {ActionParam.PrimitiveType<"string">} summaryText
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} publishedFlag
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [revisionCount]
+ * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishFlowNarrative extends ActionDefinition<publishFlowNarrative.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishFlowNarrative';
-    description: 'Mark a flow narrative as published for public disclosure after all charter gates have passed.';
+    description: 'Marks a flow narrative as published, setting the published flag and recording the publication timestamp.';
     displayName: 'Publish Flow Narrative';
     modifiedEntities: {
       FlowNarrative: {

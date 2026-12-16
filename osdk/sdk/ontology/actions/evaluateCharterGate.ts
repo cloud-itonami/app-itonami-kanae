@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateCharterGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    edgeId: {
-      displayName: 'EdgeId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,26 +47,32 @@ export namespace evaluateCharterGate {
       nullable: false;
       type: 'string';
     };
+    gateTimestamp: {
+      displayName: 'GateTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    passed: {
-      displayName: 'Passed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    ruleExpression: {
-      displayName: 'RuleExpression';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +92,12 @@ export namespace evaluateCharterGate {
   };
 
   /**
-   * Run the charter gate rule expression against current fund flow edges and update pass/fail status.
+   * Runs charter gate validation against a set of fund flow edges and records the validation digest and execution mode.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly edgeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +107,15 @@ export namespace evaluateCharterGate {
 
     readonly gateName: ActionParam.PrimitiveType<'string'>;
 
+    readonly gateTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastEvaluatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly passed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ruleExpression: ActionParam.PrimitiveType<'string'>;
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace evaluateCharterGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run the charter gate rule expression against current fund flow edges and update pass/fail status.
+     * Runs charter gate validation against a set of fund flow edges and records the validation digest and execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateCharterGate.Params,
@@ -132,29 +140,30 @@ export namespace evaluateCharterGate {
 }
 
 /**
- * Run the charter gate rule expression against current fund flow edges and update pass/fail status.
+ * Runs charter gate validation against a set of fund flow edges and records the validation digest and execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [edgeId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} gateId
  * @param {ActionParam.PrimitiveType<"string">} gateName
+ * @param {ActionParam.PrimitiveType<"timestamp">} gateTimestamp
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} lastEvaluatedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [passed]
- * @param {ActionParam.PrimitiveType<"string">} ruleExpression
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface evaluateCharterGate extends ActionDefinition<evaluateCharterGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateCharterGate';
-    description: 'Run the charter gate rule expression against current fund flow edges and update pass/fail status.';
+    description: 'Runs charter gate validation against a set of fund flow edges and records the validation digest and execution mode.';
     displayName: 'Evaluate Charter Gate';
     modifiedEntities: {
       CharterGate: {

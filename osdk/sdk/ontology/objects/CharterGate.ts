@@ -17,36 +17,37 @@ import type {
 
 export namespace CharterGate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'edgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'gateId'
     | 'gateName'
+    | 'gateTimestamp'
     | 'governanceStatus'
-    | 'lastEvaluatedAt'
-    | 'passed'
-    | 'ruleExpression'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly edge: $SingleLinkAccessor<FundFlowEdge>;
+    readonly validatedEdges: FundFlowEdge.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EdgeId'
+     *   display name: 'CreatedAt'
      */
-    readonly edgeId: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +75,33 @@ export namespace CharterGate {
     /**
      *   property status: active
      *
+     *   display name: 'GateTimestamp'
+     */
+    readonly gateTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleExpression'
+     *   display name: 'StatusLabel'
      */
-    readonly ruleExpression: $PropType['string'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +144,7 @@ export interface CharterGate extends $ObjectTypeDefinition {
     strictProps: CharterGate.StrictProps;
     requiredProps: 'gateId';
     apiName: 'CharterGate';
-    description: 'A governance checkpoint that validates whether a set of fund flows conforms to disclosure charter rules before publication.';
+    description: 'A governance checkpoint that validates whether a set of fund flows conforms to disclosure charter rules before assembly.';
     displayName: 'Charter Gate';
     icon: {
       type: 'blueprint';
@@ -146,13 +153,13 @@ export interface CharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      edge: $ObjectMetadata.Link<FundFlowEdge, false>;
+      validatedEdges: $ObjectMetadata.Link<FundFlowEdge, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'gateId';
@@ -161,15 +168,15 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EdgeId'
+       *   display name: 'CreatedAt'
        */
-      edgeId: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +204,33 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GateTimestamp'
+       */
+      gateTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'RepositoryAnchorId'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleExpression'
+       *   display name: 'StatusLabel'
        */
-      ruleExpression: $PropertyDef<'string', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

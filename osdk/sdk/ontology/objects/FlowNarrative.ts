@@ -1,6 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { FundFlowEdge } from './FundFlowEdge.js';
+import type { VisualizationManifest } from './VisualizationManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,21 +18,41 @@ import type {
 
 export namespace FlowNarrative {
   export type PropertyKeys =
+    | 'bodyText'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
+    | 'manifestId'
     | 'narrativeId'
-    | 'periodLabel'
+    | 'ontologyVerificationState'
     | 'publishedAt'
-    | 'summaryText'
+    | 'publishedFlag'
+    | 'repositoryAnchorId'
+    | 'revisionCount'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly referencedEdges: FundFlowEdge.ObjectSet;
+    readonly sourceManifest: $SingleLinkAccessor<VisualizationManifest>;
+  }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BodyText'
+     */
+    readonly bodyText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,9 +80,9 @@ export namespace FlowNarrative {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'ManifestId'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly manifestId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +92,9 @@ export namespace FlowNarrative {
     /**
      *   property status: active
      *
-     *   display name: 'PeriodLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly periodLabel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +104,27 @@ export namespace FlowNarrative {
     /**
      *   property status: active
      *
-     *   display name: 'SummaryText'
+     *   display name: 'PublishedFlag'
      */
-    readonly summaryText: $PropType['string'] | undefined;
+    readonly publishedFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevisionCount'
+     */
+    readonly revisionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Title'
+     */
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -127,7 +167,7 @@ export interface FlowNarrative extends $ObjectTypeDefinition {
     strictProps: FlowNarrative.StrictProps;
     requiredProps: 'narrativeId';
     apiName: 'FlowNarrative';
-    description: 'A narrative summary of a set of fund flows, assembled from method notes and charter gate results for public disclosure.';
+    description: 'A rendered narrative document describing assembled fiscal flows in human-readable form, published for transparency.';
     displayName: 'Flow Narrative';
     icon: {
       type: 'blueprint';
@@ -136,16 +176,31 @@ export interface FlowNarrative extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      referencedEdges: $ObjectMetadata.Link<FundFlowEdge, true>;
+      sourceManifest: $ObjectMetadata.Link<VisualizationManifest, false>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'narrativeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BodyText'
+       */
+      bodyText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +228,9 @@ export interface FlowNarrative extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'ManifestId'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +240,9 @@ export interface FlowNarrative extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PeriodLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      periodLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +252,27 @@ export interface FlowNarrative extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SummaryText'
+       *   display name: 'PublishedFlag'
        */
-      summaryText: $PropertyDef<'string', 'nullable', 'single'>;
+      publishedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevisionCount'
+       */
+      revisionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Title'
+       */
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
