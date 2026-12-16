@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FundFlowEdge } from './FundFlowEdge.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +19,43 @@ import type {
 
 export namespace FiscalNode {
   export type PropertyKeys =
+    | 'activeFlag'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'disclosureLevel'
+    | 'edgeId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'jurisdictionCode'
-    | 'nodeId'
+    | 'lastUpdated'
     | 'nodeName'
-    | 'nodeType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly incomingEdges: FundFlowEdge.ObjectSet;
-    readonly outgoingEdges: FundFlowEdge.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceNodes: $SingleLinkAccessor<FundFlowEdge>;
+    readonly targetNodes: $SingleLinkAccessor<FundFlowEdge>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveFlag'
+     */
+    readonly activeFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +65,27 @@ export namespace FiscalNode {
     /**
      *   property status: active
      *
+     *   display name: 'DisclosureLevel'
+     */
+    readonly disclosureLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EdgeId'
+     */
+    readonly edgeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,21 +101,15 @@ export namespace FiscalNode {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'JurisdictionCode'
      */
     readonly jurisdictionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeId'
+     *   display name: 'LastUpdated'
      */
-    readonly nodeId: $PropType['string'];
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +119,15 @@ export namespace FiscalNode {
     /**
      *   property status: active
      *
-     *   display name: 'NodeType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nodeType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -122,16 +161,16 @@ export interface FiscalNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FiscalNode';
-  primaryKeyApiName: 'nodeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FiscalNode.ObjectSet;
     props: FiscalNode.Props;
     linksType: FiscalNode.Links;
     strictProps: FiscalNode.StrictProps;
-    requiredProps: 'nodeId';
+    requiredProps: 'entityId';
     apiName: 'FiscalNode';
-    description: 'A government or quasi-government fiscal entity that participates in fund flows as a source or target.';
+    description: 'A disclosed government fiscal entity or sub-entity within the global flow graph, serving as a source or sink for fund movements.';
     displayName: 'Fiscal Node';
     icon: {
       type: 'blueprint';
@@ -140,19 +179,33 @@ export interface FiscalNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      incomingEdges: $ObjectMetadata.Link<FundFlowEdge, true>;
-      outgoingEdges: $ObjectMetadata.Link<FundFlowEdge, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceNodes: $ObjectMetadata.Link<FundFlowEdge, false>;
+      targetNodes: $ObjectMetadata.Link<FundFlowEdge, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'nodeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveFlag'
+       */
+      activeFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -162,9 +215,27 @@ export interface FiscalNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DisclosureLevel'
+       */
+      disclosureLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EdgeId'
+       */
+      edgeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +251,15 @@ export interface FiscalNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'JurisdictionCode'
        */
       jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeId'
+       *   display name: 'LastUpdated'
        */
-      nodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +269,15 @@ export interface FiscalNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NodeType'
+       *   display name: 'OntologyVerificationState'
        */
-      nodeType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,7 +293,7 @@ export interface FiscalNode extends $ObjectTypeDefinition {
     };
     rid: 'ri.FiscalNode';
     status: 'ACTIVE';
-    titleProperty: 'nodeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -232,7 +303,7 @@ export const FiscalNode = {
   type: 'object',
   apiName: 'FiscalNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'nodeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FiscalNode',

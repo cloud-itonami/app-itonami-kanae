@@ -2,7 +2,7 @@
   "actionTypes": {
     "assemble-fund-flows": {
       "apiName": "assemble-fund-flows",
-      "description": "Trigger the assemble_flows method to produce new fund flow edges from source fiscal data.",
+      "description": "Aggregates and assembles disclosed fund flow edges from source fiscal nodes into validated flow records.",
       "displayName": "Assemble Fund Flows",
       "operations": [
         {
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "amountYen": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AmountYen",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -29,12 +29,12 @@
           "required": true,
           "typeClasses": []
         },
-        "disclosedAt": {
+        "currencyCode": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DisclosedAt",
+          "displayName": "CurrencyCode",
           "required": false,
           "typeClasses": []
         },
@@ -83,12 +83,30 @@
             }
           }
         },
-        "fiscalPeriod": {
+        "flowAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FlowAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "flowTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FlowTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "gateId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FiscalPeriod",
+          "displayName": "GateId",
           "required": false,
           "typeClasses": []
         },
@@ -127,30 +145,30 @@
             }
           }
         },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "manifestId": {
+        "narrativeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ManifestId",
+          "displayName": "NarrativeId",
           "required": false,
           "typeClasses": []
         },
-        "nodeId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NodeId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -181,6 +199,15 @@
           "required": false,
           "typeClasses": []
         },
+        "validatedFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ValidatedFlag",
+          "required": false,
+          "typeClasses": []
+        },
         "validationDigest": {
           "dataType": {
             "type": "string"
@@ -196,7 +223,7 @@
     },
     "evaluate-charter-gate": {
       "apiName": "evaluate-charter-gate",
-      "description": "Run the charter gate rule expression against current fund flow edges and update pass/fail status.",
+      "description": "Runs charter gate validation against a set of fund flow edges and records the validation digest and execution mode.",
       "displayName": "Evaluate Charter Gate",
       "operations": [
         {
@@ -205,6 +232,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -212,15 +248,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "edgeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EdgeId",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -277,6 +304,15 @@
           "required": true,
           "typeClasses": []
         },
+        "gateTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GateTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -312,30 +348,30 @@
             }
           }
         },
-        "lastEvaluatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastEvaluatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "passed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Passed",
-          "required": false,
-          "typeClasses": []
-        },
-        "ruleExpression": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuleExpression",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
           "required": true,
           "typeClasses": []
         },
@@ -363,7 +399,7 @@
     },
     "generate-visualization": {
       "apiName": "generate-visualization",
-      "description": "Create a new visualization manifest from a set of verified fund flow edges.",
+      "description": "Produces a visualization manifest from validated flow edges and narrative data using the specified projection type.",
       "displayName": "Generate Visualization",
       "operations": [
         {
@@ -372,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -381,12 +426,400 @@
           "required": true,
           "typeClasses": []
         },
-        "edgeFilter": {
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EdgeFilter",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "generatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GeneratedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "layoutConfig": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LayoutConfig",
+          "required": true,
+          "typeClasses": []
+        },
+        "manifestId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ManifestId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "projectionType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProjectionType",
+          "required": true,
+          "typeClasses": []
+        },
+        "renderReadyFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RenderReadyFlag",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.generate-visualization",
+      "status": "ACTIVE"
+    },
+    "project-yoro": {
+      "apiName": "project-yoro",
+      "description": "Applies the yoro projection method to fiscal nodes to compute aggregate flow positions for visualization.",
+      "displayName": "Project Yoro",
+      "operations": [
+        {
+          "objectTypeApiName": "FiscalNode",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "activeFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ActiveFlag",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "disclosureLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisclosureLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "edgeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EdgeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "jurisdictionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JurisdictionCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastUpdated": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "nodeName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NodeName",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.project-yoro",
+      "status": "ACTIVE"
+    },
+    "publish-flow-narrative": {
+      "apiName": "publish-flow-narrative",
+      "description": "Marks a flow narrative as published, setting the published flag and recording the publication timestamp.",
+      "displayName": "Publish Flow Narrative",
+      "operations": [
+        {
+          "objectTypeApiName": "FlowNarrative",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "bodyText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BodyText",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -467,16 +900,61 @@
           },
           "description": "",
           "displayName": "ManifestId",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "renderMode": {
+        "narrativeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RenderMode",
+          "displayName": "NarrativeId",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishedFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "PublishedFlag",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revisionCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RevisionCount",
+          "required": false,
           "typeClasses": []
         },
         "title": {
@@ -507,475 +985,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.generate-visualization",
-      "status": "ACTIVE"
-    },
-    "project-yoro": {
-      "apiName": "project-yoro",
-      "description": "Run the project_yoro method to produce projected fiscal flow edges for the next fiscal period.",
-      "displayName": "Project Yoro",
-      "operations": [
-        {
-          "objectTypeApiName": "FundFlowEdge",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "amountYen": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "AmountYen",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "disclosedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DisclosedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "edgeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EdgeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "fiscalPeriod": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FiscalPeriod",
-          "required": false,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "manifestId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ManifestId",
-          "required": false,
-          "typeClasses": []
-        },
-        "nodeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeId",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceNodeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceNodeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetNodeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetNodeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.project-yoro",
-      "status": "ACTIVE"
-    },
-    "publish-flow-narrative": {
-      "apiName": "publish-flow-narrative",
-      "description": "Mark a flow narrative as published for public disclosure after all charter gates have passed.",
-      "displayName": "Publish Flow Narrative",
-      "operations": [
-        {
-          "objectTypeApiName": "FlowNarrative",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isPublished": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPublished",
-          "required": false,
-          "typeClasses": []
-        },
-        "narrativeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NarrativeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "periodLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PeriodLabel",
-          "required": true,
-          "typeClasses": []
-        },
-        "publishedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PublishedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "summaryText": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SummaryText",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
       "rid": "ri.action.publish-flow-narrative",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kanae under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,11 +1102,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "edge",
-          "cardinality": "ONE",
-          "displayName": "edge",
-          "foreignKeyPropertyApiName": "edgeId",
-          "linkTypeRid": "ri.FundFlowEdge.gated-by-charter.CharterGate",
+          "apiName": "validatedEdges",
+          "cardinality": "MANY",
+          "displayName": "validatedEdges",
+          "linkTypeRid": "ri.CharterGate.governed-flow-edge.FundFlowEdge",
           "objectTypeApiName": "FundFlowEdge",
           "status": "ACTIVE"
         }
@@ -997,7 +1114,7 @@
         "aliases": [],
         "apiName": "CharterGate",
         "datasources": [],
-        "description": "A governance checkpoint that validates whether a set of fund flows conforms to disclosure charter rules before publication.",
+        "description": "A governance checkpoint that validates whether a set of fund flows conforms to disclosure charter rules before assembly.",
         "displayName": "Charter Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1007,24 +1124,24 @@
         "pluralDisplayName": "",
         "primaryKey": "gateId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.CharterGate.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CharterGate.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "edgeId": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "EdgeId",
-            "rid": "ri.CharterGate.edgeId",
+            "displayName": "CreatedAt",
+            "rid": "ri.CharterGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -1079,6 +1196,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gateTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GateTimestamp",
+            "rid": "ri.CharterGate.gateTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1091,36 +1220,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.CharterGate.lastEvaluatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "passed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Passed",
-            "rid": "ri.CharterGate.passed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ruleExpression": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleExpression",
-            "rid": "ri.CharterGate.ruleExpression",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CharterGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CharterGate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.CharterGate.statusLabel",
             "status": {
               "type": "active"
             },
@@ -1161,7 +1290,7 @@
     "FiscalNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1170,19 +1299,39 @@
       },
       "linkTypes": [
         {
-          "apiName": "outgoingEdges",
-          "cardinality": "MANY",
-          "displayName": "outgoingEdges",
-          "linkTypeRid": "ri.FiscalNode.source-of-flow.FundFlowEdge",
+          "apiName": "sourceNodes",
+          "cardinality": "ONE",
+          "displayName": "sourceNodes",
+          "foreignKeyPropertyApiName": "edgeId",
+          "linkTypeRid": "ri.FundFlowEdge.source-fiscal-node.FiscalNode",
           "objectTypeApiName": "FundFlowEdge",
           "status": "ACTIVE"
         },
         {
-          "apiName": "incomingEdges",
-          "cardinality": "MANY",
-          "displayName": "incomingEdges",
-          "linkTypeRid": "ri.FiscalNode.target-of-flow.FundFlowEdge",
+          "apiName": "targetNodes",
+          "cardinality": "ONE",
+          "displayName": "targetNodes",
+          "foreignKeyPropertyApiName": "edgeId",
+          "linkTypeRid": "ri.FundFlowEdge.target-fiscal-node.FiscalNode",
           "objectTypeApiName": "FundFlowEdge",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kanae-fiscal-flow-to-repository-anchor.FiscalNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kanae-fiscal-flow-to-canonical-parent.FiscalNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1190,7 +1339,7 @@
         "aliases": [],
         "apiName": "FiscalNode",
         "datasources": [],
-        "description": "A government or quasi-government fiscal entity that participates in fund flows as a source or target.",
+        "description": "A disclosed government fiscal entity or sub-entity within the global flow graph, serving as a source or sink for fund movements.",
         "displayName": "Fiscal Node",
         "icon": {
           "color": "#2D72D2",
@@ -1198,8 +1347,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "nodeId",
+        "primaryKey": "entityId",
         "properties": {
+          "activeFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveFlag",
+            "rid": "ri.FiscalNode.activeFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FiscalNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1212,12 +1385,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "disclosureLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisclosureLevel",
+            "rid": "ri.FiscalNode.disclosureLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "edgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EdgeId",
+            "rid": "ri.FiscalNode.edgeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.FiscalNode.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FiscalNode.entityId",
             "status": {
               "type": "active"
             },
@@ -1248,18 +1457,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.FiscalNode.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "jurisdictionCode": {
             "dataType": {
               "type": "string"
@@ -1272,12 +1469,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeId": {
+          "lastUpdated": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "NodeId",
-            "rid": "ri.FiscalNode.nodeId",
+            "displayName": "LastUpdated",
+            "rid": "ri.FiscalNode.lastUpdated",
             "status": {
               "type": "active"
             },
@@ -1296,12 +1493,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeType",
-            "rid": "ri.FiscalNode.nodeType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FiscalNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FiscalNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1335,26 +1544,44 @@
         },
         "rid": "ri.FiscalNode",
         "status": "ACTIVE",
-        "titleProperty": "nodeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FlowNarrative": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [],
+      "linkTypes": [
+        {
+          "apiName": "referencedEdges",
+          "cardinality": "MANY",
+          "displayName": "referencedEdges",
+          "linkTypeRid": "ri.FlowNarrative.narrative-flow-edge.FundFlowEdge",
+          "objectTypeApiName": "FundFlowEdge",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceManifest",
+          "cardinality": "ONE",
+          "displayName": "sourceManifest",
+          "foreignKeyPropertyApiName": "manifestId",
+          "linkTypeRid": "ri.VisualizationManifest.manifest-visualization.FlowNarrative",
+          "objectTypeApiName": "VisualizationManifest",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
         "aliases": [],
         "apiName": "FlowNarrative",
         "datasources": [],
-        "description": "A narrative summary of a set of fund flows, assembled from method notes and charter gate results for public disclosure.",
+        "description": "A rendered narrative document describing assembled fiscal flows in human-readable form, published for transparency.",
         "displayName": "Flow Narrative",
         "icon": {
           "color": "#2D72D2",
@@ -1364,6 +1591,30 @@
         "pluralDisplayName": "",
         "primaryKey": "narrativeId",
         "properties": {
+          "bodyText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BodyText",
+            "rid": "ri.FlowNarrative.bodyText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FlowNarrative.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1412,12 +1663,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "manifestId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.FlowNarrative.isPublished",
+            "displayName": "ManifestId",
+            "rid": "ri.FlowNarrative.manifestId",
             "status": {
               "type": "active"
             },
@@ -1436,12 +1687,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "periodLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PeriodLabel",
-            "rid": "ri.FlowNarrative.periodLabel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FlowNarrative.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1460,12 +1711,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "summaryText": {
+          "publishedFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PublishedFlag",
+            "rid": "ri.FlowNarrative.publishedFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SummaryText",
-            "rid": "ri.FlowNarrative.summaryText",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FlowNarrative.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RevisionCount",
+            "rid": "ri.FlowNarrative.revisionCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Title",
+            "rid": "ri.FlowNarrative.title",
             "status": {
               "type": "active"
             },
@@ -1506,7 +1793,7 @@
     "FundFlowEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1515,46 +1802,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceNode",
-          "cardinality": "ONE",
-          "displayName": "sourceNode",
-          "foreignKeyPropertyApiName": "nodeId",
-          "linkTypeRid": "ri.FiscalNode.source-of-flow.FundFlowEdge",
+          "apiName": "outgoingEdges",
+          "cardinality": "MANY",
+          "displayName": "outgoingEdges",
+          "linkTypeRid": "ri.FundFlowEdge.source-fiscal-node.FiscalNode",
           "objectTypeApiName": "FiscalNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "targetNode",
-          "cardinality": "ONE",
-          "displayName": "targetNode",
-          "foreignKeyPropertyApiName": "nodeId",
-          "linkTypeRid": "ri.FiscalNode.target-of-flow.FundFlowEdge",
+          "apiName": "incomingEdges",
+          "cardinality": "MANY",
+          "displayName": "incomingEdges",
+          "linkTypeRid": "ri.FundFlowEdge.target-fiscal-node.FiscalNode",
           "objectTypeApiName": "FiscalNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "methodNotes",
-          "cardinality": "MANY",
-          "displayName": "methodNotes",
-          "linkTypeRid": "ri.FundFlowEdge.produced-by-method.MethodNote",
-          "objectTypeApiName": "MethodNote",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "charterGates",
-          "cardinality": "MANY",
-          "displayName": "charterGates",
-          "linkTypeRid": "ri.FundFlowEdge.gated-by-charter.CharterGate",
+          "apiName": "governingGate",
+          "cardinality": "ONE",
+          "displayName": "governingGate",
+          "foreignKeyPropertyApiName": "gateId",
+          "linkTypeRid": "ri.CharterGate.governed-flow-edge.FundFlowEdge",
           "objectTypeApiName": "CharterGate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "manifest",
+          "apiName": "narrativeSource",
           "cardinality": "ONE",
-          "displayName": "manifest",
-          "foreignKeyPropertyApiName": "manifestId",
-          "linkTypeRid": "ri.VisualizationManifest.rendered-by-manifest.FundFlowEdge",
-          "objectTypeApiName": "VisualizationManifest",
+          "displayName": "narrativeSource",
+          "foreignKeyPropertyApiName": "narrativeId",
+          "linkTypeRid": "ri.FlowNarrative.narrative-flow-edge.FundFlowEdge",
+          "objectTypeApiName": "FlowNarrative",
           "status": "ACTIVE"
         }
       ],
@@ -1562,7 +1840,7 @@
         "aliases": [],
         "apiName": "FundFlowEdge",
         "datasources": [],
-        "description": "A disclosed directional edge representing a single fiscal transfer between two fiscal nodes, assembled from source data and never adjudicated.",
+        "description": "A directed edge representing a disclosed monetary transfer between two fiscal nodes, carrying amount and provenance metadata.",
         "displayName": "Fund Flow Edge",
         "icon": {
           "color": "#2D72D2",
@@ -1572,12 +1850,12 @@
         "pluralDisplayName": "",
         "primaryKey": "edgeId",
         "properties": {
-          "amountYen": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AmountYen",
-            "rid": "ri.FundFlowEdge.amountYen",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FundFlowEdge.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1596,12 +1874,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "disclosedAt": {
+          "currencyCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DisclosedAt",
-            "rid": "ri.FundFlowEdge.disclosedAt",
+            "displayName": "CurrencyCode",
+            "rid": "ri.FundFlowEdge.currencyCode",
             "status": {
               "type": "active"
             },
@@ -1644,12 +1922,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fiscalPeriod": {
+          "flowAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FlowAmount",
+            "rid": "ri.FundFlowEdge.flowAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flowTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FlowTimestamp",
+            "rid": "ri.FundFlowEdge.flowTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FiscalPeriod",
-            "rid": "ri.FundFlowEdge.fiscalPeriod",
+            "displayName": "GateId",
+            "rid": "ri.FundFlowEdge.gateId",
             "status": {
               "type": "active"
             },
@@ -1668,36 +1970,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "narrativeId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.FundFlowEdge.isVerified",
+            "displayName": "NarrativeId",
+            "rid": "ri.FundFlowEdge.narrativeId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManifestId",
-            "rid": "ri.FundFlowEdge.manifestId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FundFlowEdge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeId",
-            "rid": "ri.FundFlowEdge.nodeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FundFlowEdge.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1740,6 +2042,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "validatedFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ValidatedFlag",
+            "rid": "ri.FundFlowEdge.validatedFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "validationDigest": {
             "dataType": {
               "type": "string"
@@ -1762,29 +2076,19 @@
     "MethodNote": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "edge",
-          "cardinality": "ONE",
-          "displayName": "edge",
-          "foreignKeyPropertyApiName": "edgeId",
-          "linkTypeRid": "ri.FundFlowEdge.produced-by-method.MethodNote",
-          "objectTypeApiName": "FundFlowEdge",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "MethodNote",
         "datasources": [],
-        "description": "A provenance note documenting the assembly method applied to produce a set of fund flow edges.",
+        "description": "An annotation record documenting the methodology or assumptions behind a specific flow assembly or projection step.",
         "displayName": "Method Note",
         "icon": {
           "color": "#2D72D2",
@@ -1794,12 +2098,24 @@
         "pluralDisplayName": "",
         "primaryKey": "noteId",
         "properties": {
-          "appliedAt": {
+          "authorActorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AppliedAt",
-            "rid": "ri.MethodNote.appliedAt",
+            "displayName": "AuthorActorId",
+            "rid": "ri.MethodNote.authorActorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MethodNote.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1812,30 +2128,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.MethodNote.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "edgeCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EdgeCount",
-            "rid": "ri.MethodNote.edgeCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "edgeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EdgeId",
-            "rid": "ri.MethodNote.edgeId",
             "status": {
               "type": "active"
             },
@@ -1878,18 +2170,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReproducible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsReproducible",
-            "rid": "ri.MethodNote.isReproducible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "methodName": {
             "dataType": {
               "type": "string"
@@ -1902,12 +2182,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "noteBody": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NoteBody",
+            "rid": "ri.MethodNote.noteBody",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "noteId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "NoteId",
             "rid": "ri.MethodNote.noteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MethodNote.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MethodNote.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1948,7 +2264,7 @@
     "VisualizationManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1957,11 +2273,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "renderedEdges",
+          "apiName": "renderedNarratives",
           "cardinality": "MANY",
-          "displayName": "renderedEdges",
-          "linkTypeRid": "ri.VisualizationManifest.rendered-by-manifest.FundFlowEdge",
-          "objectTypeApiName": "FundFlowEdge",
+          "displayName": "renderedNarratives",
+          "linkTypeRid": "ri.VisualizationManifest.manifest-visualization.FlowNarrative",
+          "objectTypeApiName": "FlowNarrative",
           "status": "ACTIVE"
         }
       ],
@@ -1969,7 +2285,7 @@
         "aliases": [],
         "apiName": "VisualizationManifest",
         "datasources": [],
-        "description": "A declarative manifest describing how a set of fund flow edges should be rendered for public visualization.",
+        "description": "A declarative manifest specifying how fiscal flow data should be rendered visually, including layout and projection parameters.",
         "displayName": "Visualization Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -1979,24 +2295,24 @@
         "pluralDisplayName": "",
         "primaryKey": "manifestId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.VisualizationManifest.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VisualizationManifest.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "edgeFilter": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "EdgeFilter",
-            "rid": "ri.VisualizationManifest.edgeFilter",
+            "displayName": "CreatedAt",
+            "rid": "ri.VisualizationManifest.createdAt",
             "status": {
               "type": "active"
             },
@@ -2027,12 +2343,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "generatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GeneratedAt",
+            "rid": "ri.VisualizationManifest.generatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.VisualizationManifest.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "layoutConfig": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LayoutConfig",
+            "rid": "ri.VisualizationManifest.layoutConfig",
             "status": {
               "type": "active"
             },
@@ -2051,24 +2391,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renderMode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RenderMode",
-            "rid": "ri.VisualizationManifest.renderMode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VisualizationManifest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "title": {
+          "projectionType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Title",
-            "rid": "ri.VisualizationManifest.title",
+            "displayName": "ProjectionType",
+            "rid": "ri.VisualizationManifest.projectionType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderReadyFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RenderReadyFlag",
+            "rid": "ri.VisualizationManifest.renderReadyFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VisualizationManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2105,54 +2469,176 @@
         "titleProperty": "manifestId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kanaeFiscalFlowGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kanaeFiscalFlowGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kanae-fiscal-flow-to-repository-anchor.FiscalNode",
+          "objectTypeApiName": "FiscalNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kanaeFiscalFlowDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kanaeFiscalFlowDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kanae-fiscal-flow-to-canonical-parent.FiscalNode",
+          "objectTypeApiName": "FiscalNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKanae",
-    "description": "Aggregate-first government fiscal-flow assembly and visualization ontology for the Kanae (鼎) actor, modeling disclosed fund flows, method notes, charter gates, and visualization manifests without adju",
-    "displayName": "Kanae Fiscal-Flow Ontology",
+    "description": "Aggregate-first government fiscal-flow assembly and visualization ontology for the Kanae (鼎) actor, governing disclosed fund flows, charter gates, and narrative rendering without adjudication.",
+    "displayName": "Kanae Fiscal Flow Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kanae-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

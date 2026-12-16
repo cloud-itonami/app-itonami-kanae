@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FundFlowEdge } from './FundFlowEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,48 +16,41 @@ import type {
 
 export namespace MethodNote {
   export type PropertyKeys =
-    | 'appliedAt'
+    | 'authorActorId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'edgeCount'
-    | 'edgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReproducible'
     | 'methodName'
+    | 'noteBody'
     | 'noteId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly edge: $SingleLinkAccessor<FundFlowEdge>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppliedAt'
+     *   display name: 'AuthorActorId'
      */
-    readonly appliedAt: $PropType['timestamp'] | undefined;
+    readonly authorActorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EdgeCount'
-     */
-    readonly edgeCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EdgeId'
-     */
-    readonly edgeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +72,33 @@ export namespace MethodNote {
     /**
      *   property status: active
      *
-     *   display name: 'IsReproducible'
-     */
-    readonly isReproducible: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MethodName'
      */
     readonly methodName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'NoteBody'
+     */
+    readonly noteBody: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NoteId'
      */
     readonly noteId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +141,7 @@ export interface MethodNote extends $ObjectTypeDefinition {
     strictProps: MethodNote.StrictProps;
     requiredProps: 'noteId';
     apiName: 'MethodNote';
-    description: 'A provenance note documenting the assembly method applied to produce a set of fund flow edges.';
+    description: 'An annotation record documenting the methodology or assumptions behind a specific flow assembly or projection step.';
     displayName: 'Method Note';
     icon: {
       type: 'blueprint';
@@ -146,14 +150,12 @@ export interface MethodNote extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      edge: $ObjectMetadata.Link<FundFlowEdge, false>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'noteId';
     primaryKeyType: 'string';
@@ -161,27 +163,21 @@ export interface MethodNote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AppliedAt'
+       *   display name: 'AuthorActorId'
        */
-      appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      authorActorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EdgeCount'
-       */
-      edgeCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EdgeId'
-       */
-      edgeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +199,33 @@ export interface MethodNote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReproducible'
-       */
-      isReproducible: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MethodName'
        */
       methodName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'NoteBody'
+       */
+      noteBody: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NoteId'
        */
       noteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

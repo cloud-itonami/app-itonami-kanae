@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FundFlowEdge } from './FundFlowEdge.js';
+import type { FlowNarrative } from './FlowNarrative.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +17,38 @@ import type {
 
 export namespace VisualizationManifest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'edgeFilter'
     | 'egressPermitted'
     | 'executionMode'
+    | 'generatedAt'
     | 'governanceStatus'
+    | 'layoutConfig'
     | 'manifestId'
-    | 'renderMode'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'projectionType'
+    | 'renderReadyFlag'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly renderedEdges: FundFlowEdge.ObjectSet;
+    readonly renderedNarratives: FlowNarrative.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EdgeFilter'
+     *   display name: 'CreatedAt'
      */
-    readonly edgeFilter: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -60,9 +64,21 @@ export namespace VisualizationManifest {
     /**
      *   property status: active
      *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LayoutConfig'
+     */
+    readonly layoutConfig: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +88,27 @@ export namespace VisualizationManifest {
     /**
      *   property status: active
      *
-     *   display name: 'RenderMode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly renderMode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'ProjectionType'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly projectionType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderReadyFlag'
+     */
+    readonly renderReadyFlag: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +151,7 @@ export interface VisualizationManifest extends $ObjectTypeDefinition {
     strictProps: VisualizationManifest.StrictProps;
     requiredProps: 'manifestId';
     apiName: 'VisualizationManifest';
-    description: 'A declarative manifest describing how a set of fund flow edges should be rendered for public visualization.';
+    description: 'A declarative manifest specifying how fiscal flow data should be rendered visually, including layout and projection parameters.';
     displayName: 'Visualization Manifest';
     icon: {
       type: 'blueprint';
@@ -132,13 +160,13 @@ export interface VisualizationManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      renderedEdges: $ObjectMetadata.Link<FundFlowEdge, true>;
+      renderedNarratives: $ObjectMetadata.Link<FlowNarrative, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'manifestId';
@@ -147,15 +175,15 @@ export interface VisualizationManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EdgeFilter'
+       *   display name: 'CreatedAt'
        */
-      edgeFilter: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,9 +199,21 @@ export interface VisualizationManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LayoutConfig'
+       */
+      layoutConfig: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +223,27 @@ export interface VisualizationManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RenderMode'
+       *   display name: 'OntologyVerificationState'
        */
-      renderMode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'ProjectionType'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      projectionType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderReadyFlag'
+       */
+      renderReadyFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

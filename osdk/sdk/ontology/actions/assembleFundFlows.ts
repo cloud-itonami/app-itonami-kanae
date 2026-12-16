@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assembleFundFlows {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    amountYen: {
-      displayName: 'AmountYen';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,11 +23,11 @@ export namespace assembleFundFlows {
       nullable: false;
       type: 'timestamp';
     };
-    disclosedAt: {
-      displayName: 'DisclosedAt';
+    currencyCode: {
+      displayName: 'CurrencyCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     edgeId: {
       displayName: 'EdgeId';
@@ -47,8 +47,20 @@ export namespace assembleFundFlows {
       nullable: false;
       type: 'string';
     };
-    fiscalPeriod: {
-      displayName: 'FiscalPeriod';
+    flowAmount: {
+      displayName: 'FlowAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    flowTimestamp: {
+      displayName: 'FlowTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    gateId: {
+      displayName: 'GateId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -59,20 +71,20 @@ export namespace assembleFundFlows {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    manifestId: {
-      displayName: 'ManifestId';
+    narrativeId: {
+      displayName: 'NarrativeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    nodeId: {
-      displayName: 'NodeId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -95,6 +107,12 @@ export namespace assembleFundFlows {
       nullable: true;
       type: 'timestamp';
     };
+    validatedFlag: {
+      displayName: 'ValidatedFlag';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     validationDigest: {
       displayName: 'ValidationDigest';
       multiplicity: false;
@@ -104,14 +122,14 @@ export namespace assembleFundFlows {
   };
 
   /**
-   * Trigger the assemble_flows method to produce new fund flow edges from source fiscal data.
+   * Aggregates and assembles disclosed fund flow edges from source fiscal nodes into validated flow records.
    */
   export interface Params {
-    readonly amountYen: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly disclosedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly currencyCode?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly edgeId: ActionParam.PrimitiveType<'string'>;
 
@@ -119,15 +137,19 @@ export namespace assembleFundFlows {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fiscalPeriod?: ActionParam.PrimitiveType<'string'> | null;
+    readonly flowAmount: ActionParam.PrimitiveType<'double'>;
+
+    readonly flowTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly gateId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly narrativeId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly manifestId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly nodeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceNodeId: ActionParam.PrimitiveType<'string'>;
 
@@ -135,13 +157,15 @@ export namespace assembleFundFlows {
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly validatedFlag?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger the assemble_flows method to produce new fund flow edges from source fiscal data.
+     * Aggregates and assembles disclosed fund flow edges from source fiscal nodes into validated flow records.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assembleFundFlows.Params,
@@ -156,32 +180,35 @@ export namespace assembleFundFlows {
 }
 
 /**
- * Trigger the assemble_flows method to produce new fund flow edges from source fiscal data.
+ * Aggregates and assembles disclosed fund flow edges from source fiscal nodes into validated flow records.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} amountYen
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [disclosedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [currencyCode]
  * @param {ActionParam.PrimitiveType<"string">} edgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [fiscalPeriod]
+ * @param {ActionParam.PrimitiveType<"double">} flowAmount
+ * @param {ActionParam.PrimitiveType<"timestamp">} [flowTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [gateId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} [manifestId]
- * @param {ActionParam.PrimitiveType<"string">} [nodeId]
+ * @param {ActionParam.PrimitiveType<"string">} [narrativeId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceNodeId
  * @param {ActionParam.PrimitiveType<"string">} targetNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [validatedFlag]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assembleFundFlows extends ActionDefinition<assembleFundFlows.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assembleFundFlows';
-    description: 'Trigger the assemble_flows method to produce new fund flow edges from source fiscal data.';
+    description: 'Aggregates and assembles disclosed fund flow edges from source fiscal nodes into validated flow records.';
     displayName: 'Assemble Fund Flows';
     modifiedEntities: {
       FundFlowEdge: {

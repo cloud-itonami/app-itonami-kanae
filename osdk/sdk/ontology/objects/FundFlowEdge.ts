@@ -2,9 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FiscalNode } from './FiscalNode.js';
-import type { MethodNote } from './MethodNote.js';
 import type { CharterGate } from './CharterGate.js';
-import type { VisualizationManifest } from './VisualizationManifest.js';
+import type { FlowNarrative } from './FlowNarrative.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,37 +19,39 @@ import type {
 
 export namespace FundFlowEdge {
   export type PropertyKeys =
-    | 'amountYen'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'disclosedAt'
+    | 'currencyCode'
     | 'edgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fiscalPeriod'
+    | 'flowAmount'
+    | 'flowTimestamp'
+    | 'gateId'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'manifestId'
-    | 'nodeId'
+    | 'narrativeId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceNodeId'
     | 'targetNodeId'
     | 'updatedAt'
+    | 'validatedFlag'
     | 'validationDigest';
 
   export interface Links {
-    readonly charterGates: CharterGate.ObjectSet;
-    readonly manifest: $SingleLinkAccessor<VisualizationManifest>;
-    readonly methodNotes: MethodNote.ObjectSet;
-    readonly sourceNode: $SingleLinkAccessor<FiscalNode>;
-    readonly targetNode: $SingleLinkAccessor<FiscalNode>;
+    readonly governingGate: $SingleLinkAccessor<CharterGate>;
+    readonly incomingEdges: FiscalNode.ObjectSet;
+    readonly narrativeSource: $SingleLinkAccessor<FlowNarrative>;
+    readonly outgoingEdges: FiscalNode.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmountYen'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amountYen: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,9 +61,9 @@ export namespace FundFlowEdge {
     /**
      *   property status: active
      *
-     *   display name: 'DisclosedAt'
+     *   display name: 'CurrencyCode'
      */
-    readonly disclosedAt: $PropType['timestamp'] | undefined;
+    readonly currencyCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +85,21 @@ export namespace FundFlowEdge {
     /**
      *   property status: active
      *
-     *   display name: 'FiscalPeriod'
+     *   display name: 'FlowAmount'
      */
-    readonly fiscalPeriod: $PropType['string'] | undefined;
+    readonly flowAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FlowTimestamp'
+     */
+    readonly flowTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GateId'
+     */
+    readonly gateId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,21 +109,21 @@ export namespace FundFlowEdge {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'NarrativeId'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly narrativeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly nodeId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -129,6 +142,12 @@ export namespace FundFlowEdge {
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidatedFlag'
+     */
+    readonly validatedFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -165,7 +184,7 @@ export interface FundFlowEdge extends $ObjectTypeDefinition {
     strictProps: FundFlowEdge.StrictProps;
     requiredProps: 'edgeId';
     apiName: 'FundFlowEdge';
-    description: 'A disclosed directional edge representing a single fiscal transfer between two fiscal nodes, assembled from source data and never adjudicated.';
+    description: 'A directed edge representing a disclosed monetary transfer between two fiscal nodes, carrying amount and provenance metadata.';
     displayName: 'Fund Flow Edge';
     icon: {
       type: 'blueprint';
@@ -174,17 +193,16 @@ export interface FundFlowEdge extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      charterGates: $ObjectMetadata.Link<CharterGate, true>;
-      manifest: $ObjectMetadata.Link<VisualizationManifest, false>;
-      methodNotes: $ObjectMetadata.Link<MethodNote, true>;
-      sourceNode: $ObjectMetadata.Link<FiscalNode, false>;
-      targetNode: $ObjectMetadata.Link<FiscalNode, false>;
+      governingGate: $ObjectMetadata.Link<CharterGate, false>;
+      incomingEdges: $ObjectMetadata.Link<FiscalNode, true>;
+      narrativeSource: $ObjectMetadata.Link<FlowNarrative, false>;
+      outgoingEdges: $ObjectMetadata.Link<FiscalNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'edgeId';
@@ -193,9 +211,9 @@ export interface FundFlowEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AmountYen'
+       *   display name: 'CanonicalTargetId'
        */
-      amountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +223,9 @@ export interface FundFlowEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisclosedAt'
+       *   display name: 'CurrencyCode'
        */
-      disclosedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,9 +247,21 @@ export interface FundFlowEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FiscalPeriod'
+       *   display name: 'FlowAmount'
        */
-      fiscalPeriod: $PropertyDef<'string', 'nullable', 'single'>;
+      flowAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FlowTimestamp'
+       */
+      flowTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GateId'
+       */
+      gateId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -241,21 +271,21 @@ export interface FundFlowEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'NarrativeId'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      narrativeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeId'
+       *   display name: 'RepositoryAnchorId'
        */
-      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -274,6 +304,12 @@ export interface FundFlowEdge extends $ObjectTypeDefinition {
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidatedFlag'
+       */
+      validatedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
